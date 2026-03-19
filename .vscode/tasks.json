@@ -1,0 +1,40 @@
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: Build Project",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-I${workspaceFolder}/include",
+                "-I${workspaceFolder}/include/AccountType.h files",
+                "${workspaceFolder}/src/main.cpp",
+                "${workspaceFolder}/src/Teller.cpp",
+                "${workspaceFolder}/src/Account.cpp",
+                "${workspaceFolder}/src/Bank.cpp",
+                "${workspaceFolder}/src/Branch.cpp",
+                "${workspaceFolder}/src/Transaction.cpp",
+                "${workspaceFolder}/src/FileManager.cpp",
+                "${workspaceFolder}/src/AccountType/SavingsAccount.cpp",
+                "${workspaceFolder}/src/AccountType/ChequeAccount.cpp",
+                "${workspaceFolder}/src/AccountType/FixedDepositsAccount.cpp",
+                "${workspaceFolder}/src/AccountType/StudentAccount.cpp",
+                "-o",
+                "${workspaceFolder}/build/main.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compiles all source files with proper include paths"
+        }
+    ],
+    "version": "2.0.0"
+}
