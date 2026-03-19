@@ -3,6 +3,7 @@
 #ifndef TELLER_H
 #define TELLER_H
 #include <string>
+#include <vector>
 using namespace std;
 
 class Teller {
@@ -11,12 +12,18 @@ class Teller {
     string fullName;
     string encryptedPassword;
     string branchCode;
+    
 
     public:
+    
+    
+
     Teller(string id="", string name="", string pass="", string branch="");
     bool authenticate(string id, string pass);
     string getBranchCode();
     string getName();
+    
+    std::vector<Teller> getTellers();
 
 };
 #endif

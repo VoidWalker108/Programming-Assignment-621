@@ -13,10 +13,10 @@ int main() {
     vector<Account*> accounts;
     vector<Branch> branches;
     vector<Transaction> transactions;
-
-    //Demo teller and branches
-    Teller t1("T001", "John Doe", "pass123", "BR001");
-    tellers.push_back(t1);
+    
+    //Demo teller(with list in Teller.cpp) and branches
+    auto tellerList = Teller().getTellers();
+        for (auto &t : tellerList) tellers.push_back(t);
 
     branches.push_back({"BR001", "Durban Central", "Durban"});
     branches.push_back({"BR002", "Johannesburg North", "Johannesburg"});
@@ -24,6 +24,7 @@ int main() {
 
     cout << "=== Multi-Branch Banking Management System ===" << endl;
     cout << "Login Teller ID: ";
+    
     string id, pass;
     cin >> id;
     cout << "Password: ";
