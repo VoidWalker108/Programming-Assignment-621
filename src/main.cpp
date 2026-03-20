@@ -21,15 +21,33 @@ int main() {
     auto branchList = Branch().getBranches();
         for (auto &b : branchList) branches.push_back(b);
 
-    cout << "=== Multi-Branch Banking Management System ===" << endl;
-    cout << "Login Teller ID: ";
     
-    string id, pass;
-    cin >> id;
-    cout << "Password: ";
-    cin >> pass;
 
-    bool authenticated = false;
+    cout << "=== Multi-Branch Banking Management System ===" << endl;
+    cout << "1. Select Customer\n";
+    cout << "2. Select Teller\n";
+    int number;
+    
+        cout << "Enter choice (1 or 2): ";
+        cin >> number;
+
+    if (number == 1) {  //Need to create a customer file and store details.
+        cout << "\n--Customer Login--\n" ;
+        cout << "Enter Customer ID: ";
+       
+    }
+        
+        
+     else if (number == 2) {
+         auto tellerList = Teller().getTellers();
+        string id, pass;
+        cout << "\n--Teller Login--\n" ;
+         cout << "Teller ID: ";
+         cin >> id;
+         cout << "Password: ";
+         cin >> pass;
+
+         bool authenticated = false;
     for (auto &t : tellers) {
         for (auto &b : branches) {
             if (t.authenticate (id, pass)) {
@@ -45,6 +63,14 @@ int main() {
         cout << "Invalid credentials!" << endl;
         return 0;
     }
+
+    }
+
+    else {
+        cout << "Invalid choice!" << endl;
+        return 0;
+    }
+    
 
     //Example account registration
     SavingsAccount *acc1 = new SavingsAccount("ACC-BR001-10001", "Alice Smith", "12345", 5000, "BR001");
