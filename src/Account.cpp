@@ -7,6 +7,8 @@
 #include "ChequeAccount.h"
 #include "Branch.h"
 #include <iostream>
+#include <cstdlib>  
+#include <ctime>   
 using namespace std;
 
 string decrypt(const string &input) {
@@ -17,24 +19,30 @@ string decrypt(const string &input) {
 }
 
 
-int accType(string accType) {
+string accType(string accType) {
     if (accType == "Savings") accType = "Sav";
     else if (accType == "FixedDeposit") accType = "FD";
     else if (accType == "Student") accType = "Std";
     else if (accType == "Cheque") accType = "Chq";
-    else return 0;
-
+    else accType = "Invalid";  // Or handle error
+    return accType;
 }
 
-int accNumGen(string accType) {
 
-    auto branches = Branch().getBranchCode();
-
+string accNumGen(string accType, string /* accNum - unused for now */) {  // Changed return type to string; commented out unused param
+    // Seed rand once at program start (e.g., in main) if not already done
+    // srand(time(0));
+    
+    auto branches = Branch().getBranchCode();  // Assumes default Branch has data; consider passing a specific branch
+    
     string prefix = accType.substr(0, 3);
     string middle = branches.substr(0, 3);
-    string accNum = prefix + middle + to_string(rand() % 10000);
-
+    string generatedAccNum = prefix + middle + to_string(rand() % 10000);
+    
+    return generatedAccNum;  // Return the generated string
 }
+
+
     Account::Account( string accNum, string accType, string name, string pin, double bal, string branch) {
     accountNumber = accNum;
     accountType = accType;
@@ -59,9 +67,18 @@ void Account::display() {
         << "  |  Balance: " << balance << endl;
 }
 
+
 string Account::getAccountNumber() {
     return accountNumber;
 }
 string Account:: getPIN() {
     return decrypt(pinEncrypted);
 }
+
+string getNumGen(string accNum) {
+    string num = accNum.substr(11, 4);
+    return num;
+}
+
+
+

@@ -25,7 +25,7 @@ class Account {
     void display();
     string getAccountNumber();
     string getPIN();
-
+    
     
 };
 #endif

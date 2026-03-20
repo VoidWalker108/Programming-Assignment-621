@@ -4,6 +4,7 @@
 #define TELLER_H
 #include <string>
 #include <vector>
+#include "Customer.h"
 using namespace std;
 
 class Teller {
@@ -24,6 +25,7 @@ class Teller {
     string getName();
     
     std::vector<Teller> getTellers();
+    std::vector<Customer> getAccReg();
     
 
 };

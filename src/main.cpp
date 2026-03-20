@@ -39,7 +39,7 @@ int main() {
     if (number == 1) {  //Need to create a customer file and store details.
         cout << "\n--Customer Login--\n" ;
         cout << "Enter Account Number: ";
-        cin >> accountNumber;
+        
        
     }
         
@@ -55,6 +55,8 @@ int main() {
          cout << "Password: ";
          cin >> pass;
 
+
+         //Logged in (Teller) with teller menu access.
          bool authenticated = false;
     for (auto &t : tellers) {
         for (auto &b : branches) {
@@ -62,6 +64,41 @@ int main() {
                 authenticated = true;
                 cout << "Welcome, " << t.getName() << "!" << endl;
                 cout << "Branch: " << b.getBranchName() << endl;
+                cout << "\n--- Teller Menu ---\n";
+                cout << "1. Create Account\n";
+                cout << "2. View Customer Details\n";
+                cout << "3. Process Transactions\n";
+                cout << "4. Generate Reports\n";
+                cout << "Enter choice (1-4): ";
+
+                cin >> number;
+                
+                //Account creation 
+                if (number == 1) {
+                    cout << "\nAccount creation selected.\n" << endl;
+                    cout << "Enter account type (Savings, FixedDeposit, Student, Cheque): ";
+                    string accType;
+                    cin >> accType;
+
+                    
+
+                }
+                 else if (number == 2) {
+                    cout << "\nView customer details selected.\n" << endl;
+                    // Implement customer details viewing logic here
+                }
+                 else if (number == 3) {
+                    cout << "\nProcess transactions selected.\n" << endl;
+                    // Implement transaction processing logic here
+                }
+                 else if (number == 4) {
+                    cout << "\nGenerate reports selected.\n" << endl;
+                    // Implement report generation logic here
+                }
+                 else {
+                    cout << "\nInvalid choice!\n" << endl;
+                }
+
                 break;
             }
         }
@@ -81,12 +118,10 @@ int main() {
     
 
     //Example account registration
-    SavingsAccount *acc1 = new SavingsAccount("ACC-BR001-10001", "Alice Smith", "12345", 5000, "BR001");
-    accounts.push_back(acc1);
+   
 
     //transaction example
-    Transaction tr(acc1-> getAccountNumber(), "Deposit", 5000);
-    transactions.push_back(tr);
+    
 
     //Reports
     cout << "\n--- Branches ---"  << endl;
