@@ -17,6 +17,7 @@ public:
     vector<Branch> getBranches();
 
     string getBranchName();
+    string getBranchCode();
 
 };
 #endif

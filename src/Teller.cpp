@@ -1,8 +1,7 @@
 
 
 #include "Teller.h"
- 
-    
+
 
 string encrypt(const string &input) {
     string encrypted = input;
@@ -17,7 +16,6 @@ Teller::Teller(string id, string name, string pass, string branch) {
     branchCode = branch;
 
 }
-
  //Demo teller list
 vector<Teller> Teller::getTellers() {
     vector<Teller> tellers;

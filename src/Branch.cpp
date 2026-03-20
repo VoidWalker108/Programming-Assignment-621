@@ -21,3 +21,6 @@ vector<Branch> Branch::getBranches() {
 string Branch::getBranchName() {
     return branchName;
 }
+string Branch::getBranchCode() {
+    return branchCode;
+}

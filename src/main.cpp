@@ -4,8 +4,13 @@
 #include <vector>
 #include "Teller.h"
 #include "SavingsAccount.h"
+#include "FixedDepositAccount.h"
+#include "StudentAccount.h"
+#include "ChequeAccount.h"
 #include "Branch.h"
 #include "Transaction.h"
+#include "Customer.h"
+#include "Account.h"
 using namespace std;
 
 int main() {
@@ -33,11 +38,14 @@ int main() {
 
     if (number == 1) {  //Need to create a customer file and store details.
         cout << "\n--Customer Login--\n" ;
-        cout << "Enter Customer ID: ";
+        cout << "Enter Account Number: ";
+        cin >> accountNumber;
        
     }
         
         
+
+    //Teller authentication and login
      else if (number == 2) {
          auto tellerList = Teller().getTellers();
         string id, pass;
