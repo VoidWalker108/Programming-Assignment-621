@@ -18,9 +18,8 @@ int main() {
     auto tellerList = Teller().getTellers();
         for (auto &t : tellerList) tellers.push_back(t);
 
-    branches.push_back({"BR001", "Durban Central", "Durban"});
-    branches.push_back({"BR002", "Johannesburg North", "Johannesburg"});
-    branches.push_back({"BR003", "Cape Town West", "Cape Town"});
+    auto branchList = Branch().getBranches();
+        for (auto &b : branchList) branches.push_back(b);
 
     cout << "=== Multi-Branch Banking Management System ===" << endl;
     cout << "Login Teller ID: ";
@@ -32,10 +31,13 @@ int main() {
 
     bool authenticated = false;
     for (auto &t : tellers) {
-        if (t.authenticate (id, pass)) {
-            authenticated = true;
-            cout << "Welcome, " << t.getName() << "!" << endl;
-            break;
+        for (auto &b : branches) {
+            if (t.authenticate (id, pass)) {
+                authenticated = true;
+                cout << "Welcome, " << t.getName() << "!" << endl;
+                cout << "Branch: " << b.getBranchName() << endl;
+                break;
+            }
         }
     }
 
