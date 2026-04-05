@@ -11,6 +11,12 @@
 #include <ctime>   
 using namespace std;
 
+string Account::generateAccountNumber() {
+    static int counter = 1000;
+    counter++;
+    return "ACC" + to_string(counter);
+}
+
 string decrypt(const string &input) {
     string decrypt = input;
     for (char c : decrypt) decrypt.push_back(c-3);
@@ -29,9 +35,9 @@ string accType(string accType) {
 }
 
 
-string accNumGen(string accType, string /* accNum - unused for now */) {  // Changed return type to string; commented out unused param
+string accNumGen(string accType /* accNum - unused for now */) {  // Changed return type to string; commented out unused param
     // Seed rand once at program start (e.g., in main) if not already done
-    // srand(time(0));
+    srand(time(0));
     
     auto branches = Branch().getBranchCode();  // Assumes default Branch has data; consider passing a specific branch
     
@@ -43,8 +49,8 @@ string accNumGen(string accType, string /* accNum - unused for now */) {  // Cha
 }
 
 
-    Account::Account( string accNum, string accType, string name, string pin, double bal, string branch) {
-    accountNumber = accNum;
+    Account::Account( string generatedAccNum, string accType, string name, string pin, double bal, string branch) {
+    accountNumber = generatedAccNum;
     accountType = accType;
     fullName = name;
     pinEncrypted = pin;

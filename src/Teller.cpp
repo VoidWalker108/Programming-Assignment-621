@@ -45,15 +45,12 @@ string Teller::getName(){
     vector<Customer> Teller::getAccReg() {
     vector<Customer> accReg;
     
-    // Generate a new account number (adjust accType as needed)
-    string accNum = accNumGen("Savings", "");  // Call free function from Account.cpp
-    
-    // Extract part if needed (optional)
-    string extractedNum = getNumGen(accNum);
+    // Generate a new account number
+    string accountNumber = Account::generateAccountNumber();
     
     // Create Customer with proper args (based on Customer.h members)
     // Assuming you have/get the required values; replace placeholders
-    Customer newCust(accNum, "Full Name", 12345, 987654321, "email@example.com", "Address", 19900101, "Savings", "BR001", 1234);
+    Customer newCust(accountNumber, "Full Name", 12345, 987654321, "email@example.com", "Address", 19900101, "Savings", "BR001", 1234);
     accReg.push_back(newCust);
     
     return accReg;

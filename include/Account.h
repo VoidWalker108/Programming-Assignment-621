@@ -3,6 +3,7 @@
 #ifndef ACCOUNT_H
 #define ACCOUNT_H
 #include <string>
+#include <random>
 using namespace std;
 
 
@@ -17,6 +18,10 @@ class Account {
     string branchCode;
 
     public:
+     Account( const string& a) : accountNumber(a) {}
+    string accNum() const {
+         return accountNumber; }
+
     Account(string acc ="", string accountType="", string name ="", string pin="", double balance =0, string branch ="");
     virtual void deposit(double amount);
     virtual void withdraw(double amount);
@@ -26,6 +31,7 @@ class Account {
     string getAccountNumber();
     string getPIN();
     
+    static string generateAccountNumber();
     
 };
 #endif
