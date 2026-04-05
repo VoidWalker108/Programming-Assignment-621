@@ -16,6 +16,7 @@
                 "${workspaceFolder}/src/Branch.cpp",
                 "${workspaceFolder}/src/Transaction.cpp",
                 "${workspaceFolder}/src/FileManager.cpp",
+                "${workspaceFolder}/src/Customer.cpp",
                 "${workspaceFolder}/src/AccountType/SavingsAccount.cpp",
                 "${workspaceFolder}/src/AccountType/ChequeAccount.cpp",
                 "${workspaceFolder}/src/AccountType/FixedDepositsAccount.cpp",
