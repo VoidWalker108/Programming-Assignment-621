@@ -36,9 +36,11 @@ int main() {
         cout << "Enter choice (1 or 2): ";
         cin >> number;
 
+    if (number == 0) {
+        auto tellerCreation = Credentials().Creat();
+    }
+
     if (number == 1) {  //Need to create a customer file and store details.
-        cout << "\n--Customer Login--\n" ;
-        cout << "Enter Account Number: ";
         
        
     }
@@ -54,7 +56,6 @@ int main() {
          cin >> id;
          cout << "Password: ";
          cin >> pass;
-
 
          //Logged in (Teller) with teller menu access.
          bool authenticated = false;

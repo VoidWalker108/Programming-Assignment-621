@@ -30,5 +30,17 @@ class Teller {
 
 };
 
+class Credentials {
+    public:
+
+    int Creat();
+    
+    string encryptDecrypt(const string &input);
+    string uname, pass;
+
+    int Read();
+};
+
+
 
 #endif

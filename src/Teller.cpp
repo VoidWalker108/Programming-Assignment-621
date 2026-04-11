@@ -8,7 +8,8 @@
 #include <iostream>
 #include <iomanip>
 #include <openssl/sha.h>
-
+#include <string>
+#include <cstring>
 string encrypt(const string &input) {
     string encrypted = input;
     for (char c : input) encrypted.push_back(c+3);
@@ -21,7 +22,73 @@ Teller::Teller(string id, string name, string pass, string branch) {
     encryptedPassword = encrypt(pass);
     branchCode = branch;
 
+};
+
+//Dat file creation and XOR encryption [start]
+std::string Credentials::encryptDecrypt(const std::string& data) {
+    char key = 'K';
+    std::string output = data;
+    for (size_t i=0; i < data.size(); ++i) {
+        output[i] = data[i] ^ key;
+    }
+    return output;
 }
+
+struct User {
+    char username[50];
+    char password[50];
+
+};
+
+int Credentials::Creat() {
+    User u;
+    string uname, pass;
+    std::cout << "Enter username: ";
+    std::cin>> uname;
+    std::cout << "Enter password: ";
+    std::cin >> pass;
+
+    string encrypedPass = encryptDecrypt(pass);
+    
+
+    strncpy(u.username, uname.c_str(), sizeof(u.username));
+    strncpy(u.password, encrypedPass.c_str(), sizeof(u.password));
+
+    std::ofstream outFile("teller.dat", std::ios::binary);
+    outFile.write(reinterpret_cast<char*>(&u), sizeof(u));
+    outFile.close();
+
+    std::cout << "Teller credentials saved successfully." << endl;
+    return 0;
+}//Dat file creation and XOR encryption [end]
+
+//Decrypting and reading from dat file [start]
+
+ int Credentials::Read() {
+    User u;
+    std::ifstream inFile("teller.dat", std::ios::binary);
+    if (inFile.is_open()) {
+        inFile.read(reinterpret_cast<char*>(&u), sizeof(u));
+        inFile.close();
+
+        string decryptedPass = encryptDecrypt(string(u.password));
+        std::cout << "Login Username: " << u.username << endl;
+        std::cout << "Login Password: " << decryptedPass << endl;
+    } else {
+        std::cerr << "Unable to open teller.dat file." << endl;
+    }
+    return 0;
+
+    std::string decryptPass = encryptDecrypt(std::string(u.password));
+
+    if (uname ==u.username && pass == decryptPass) {
+        std::cout << "Authentication successful!" << endl;
+    } else {
+        std::cout << "Authentication failed!" << endl;
+    }
+return 0;
+}//Decrypting and reading from dat file [end]
+
  //Demo teller list
  std::vector<Teller> Teller::getTellers(){
     std::vector<Teller> tellers;
