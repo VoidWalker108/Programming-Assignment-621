@@ -9,6 +9,9 @@ INCLUDE_DIR = include
 BUILD_DIR = build
 OBJ_DIR = $(BUILD_DIR)/obj
 
+CXXFLAGS += -IC:/OpenSSL-Win64/include
+LDFLAGS += -LC:/OpenSSL-Win64/lib -lssl -lcrypto
+
 # Source files
 SOURCES = $(SRC_DIR)/main.cpp \
           $(SRC_DIR)/Teller.cpp \

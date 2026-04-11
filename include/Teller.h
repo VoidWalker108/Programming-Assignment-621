@@ -26,7 +26,7 @@ class Teller {
     
     std::vector<Teller> getTellers();
     std::vector<Customer> getAccReg();
-    
+   
 
 };
 

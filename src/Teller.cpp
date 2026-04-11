@@ -3,7 +3,11 @@
 #include "Teller.h"
 #include "Customer.h"
 #include "Account.h"
-
+#include <fstream>
+#include <sstream>
+#include <iostream>
+#include <iomanip>
+#include <openssl/sha.h>
 
 string encrypt(const string &input) {
     string encrypted = input;
@@ -19,17 +23,21 @@ Teller::Teller(string id, string name, string pass, string branch) {
 
 }
  //Demo teller list
-vector<Teller> Teller::getTellers() {
-    vector<Teller> tellers;
-    Teller t1("T001", "John Doe", "pass123", "BR001");
-        tellers.push_back(t1);
-    Teller t2("T002", "Jane Smith", "pass456", "BR002");
-        tellers.push_back(t2);
-    Teller t3("T003", "Emily Davis", "pass789", "BR003");
-        tellers.push_back(t3);
+ std::vector<Teller> Teller::getTellers(){
+    std::vector<Teller> tellers;
+    ifstream tellerFile("tellers.txt");
+    if (tellerFile.is_open()) {
+        string id, name, pass, branch;
+        while (getline(tellerFile, id, ',') && getline(tellerFile, name, ',')
+         && getline(tellerFile, pass, ',') && getline(tellerFile, branch)) {
+            tellers.push_back(Teller(id, name, pass, branch));
+        }
+        tellerFile.close();
+    } else {
+        cerr << "Unable to open teller file." << endl;
+    }
     return tellers;
-};
-    
+}
 bool Teller::authenticate(string id, string pass) {
     return (id == tellerID && encrypt(pass) == encryptedPassword);
 
