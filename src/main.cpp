@@ -19,12 +19,7 @@ int main() {
     vector<Branch> branches;
     vector<Transaction> transactions;
     
-    //Demo teller(with list in Teller.cpp) and branches
-    auto tellerList = Teller().getTellers();
-        for (auto &t : tellerList) tellers.push_back(t);
 
-    auto branchList = Branch().getBranches();
-        for (auto &b : branchList) branches.push_back(b);
 
     
 
@@ -37,7 +32,8 @@ int main() {
         cin >> number;
 
     if (number == 0) {
-        auto tellerCreation = Credentials().Creat();
+        Credentials credentials;
+        auto tellerCreation = credentials.Creat();
     }
 
     if (number == 1) {  //Need to create a customer file and store details.
@@ -49,7 +45,7 @@ int main() {
 
     //Teller authentication and login
      else if (number == 2) {
-         auto tellerList = Teller().getTellers();
+         auto tellerList = Credentials().ReadAll();
         string id, pass;
         cout << "\n--Teller Login--\n" ;
          cout << "Teller ID: ";

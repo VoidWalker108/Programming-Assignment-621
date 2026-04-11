@@ -13,15 +13,15 @@ Multi-branch Banking Management System in C++
 2) DEFAULT TELLER LOGIN CREDENTIALS
    
     Teller 1
-    Username: T001
+    ID: T001
     Password: pass123
 
     Teller 2
-    Username: Bond
+    ID: T002
     Password: Agent007
 
     Teller 3
-    Username: admin
+    ID: admin
     Password: admin
 
     *Note

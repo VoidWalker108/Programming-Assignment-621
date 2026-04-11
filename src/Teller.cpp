@@ -7,7 +7,6 @@
 #include <sstream>
 #include <iostream>
 #include <iomanip>
-#include <openssl/sha.h>
 #include <string>
 #include <cstring>
 string encrypt(const string &input) {
@@ -16,13 +15,18 @@ string encrypt(const string &input) {
     return encrypted;
 }
 
-Teller::Teller(string id, string name, string pass, string branch) {
+Teller::Teller(string id, string name, string password, string branch) {
     tellerID = id;
     fullName = name;
-    encryptedPassword = encrypt(pass);
+    encryptedPassword = encrypt(password);
     branchCode = branch;
+}
 
-};
+Credentials::Credentials(string id, string name, string password, string branch)
+    : id(id), name(name), password(password), branch(branch) {}
+
+
+
 
 //Dat file creation and XOR encryption [start]
 std::string Credentials::encryptDecrypt(const std::string& data) {
@@ -42,13 +46,18 @@ struct User {
 
 int Credentials::Creat() {
     User u;
-    string uname, pass;
-    std::cout << "Enter username: ";
+    std::string id, uname, password, branch;
+    std::cout << "Enter Teller ID: ";
+    std::cin >> id;
+    std::cout << "Enter Username: ";
     std::cin>> uname;
-    std::cout << "Enter password: ";
-    std::cin >> pass;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');//Co-pilot assistance was used here as password input was being skipped.
+    std::cout << "Enter Password: ";
+    std::cin >> password; //A "Whitespace error" was occuring here which prevented user input for password by skipping cin>> password.
+    std::cout << "Enter Branch code: ";
+    std::cin >> branch;
 
-    string encrypedPass = encryptDecrypt(pass);
+    string encrypedPass = encryptDecrypt(password);
     
 
     strncpy(u.username, uname.c_str(), sizeof(u.username));
@@ -62,51 +71,48 @@ int Credentials::Creat() {
     return 0;
 }//Dat file creation and XOR encryption [end]
 
-//Decrypting and reading from dat file [start]
-
- int Credentials::Read() {
+int Credentials::Read() { //decrypting and reading from dat file
     User u;
     std::ifstream inFile("teller.dat", std::ios::binary);
     if (inFile.is_open()) {
         inFile.read(reinterpret_cast<char*>(&u), sizeof(u));
         inFile.close();
 
-        string decryptedPass = encryptDecrypt(string(u.password));
-        std::cout << "Login Username: " << u.username << endl;
-        std::cout << "Login Password: " << decryptedPass << endl;
-    } else {
-        std::cerr << "Unable to open teller.dat file." << endl;
+        std::string decryptedPass = encryptDecrypt(std::string(u.password));
+        std::cout << "Login Username: " << u.username << std::endl;
+        std::cout << "Login Password: " << decryptedPass << std::endl;
+    }
+     else {
+        
+        std::cerr << "Unable to open teller.dat file." << std::endl;
     }
     return 0;
-
-    std::string decryptPass = encryptDecrypt(std::string(u.password));
-
-    if (uname ==u.username && pass == decryptPass) {
-        std::cout << "Authentication successful!" << endl;
-    } else {
-        std::cout << "Authentication failed!" << endl;
-    }
-return 0;
-}//Decrypting and reading from dat file [end]
+}
 
  //Demo teller list
- std::vector<Teller> Teller::getTellers(){
-    std::vector<Teller> tellers;
-    ifstream tellerFile("tellers.txt");
-    if (tellerFile.is_open()) {
-        string id, name, pass, branch;
-        while (getline(tellerFile, id, ',') && getline(tellerFile, name, ',')
-         && getline(tellerFile, pass, ',') && getline(tellerFile, branch)) {
-            tellers.push_back(Teller(id, name, pass, branch));
-        }
-        tellerFile.close();
-    } else {
-        cerr << "Unable to open teller file." << endl;
-    }
-    return tellers;
+ 
+ 
+ std::vector<Credentials> Credentials::ReadAll() {
+     std::vector<Credentials> creds;
+     std::ifstream inFile("tellers.dat", std::ios::binary);
+     if (inFile.is_open()) {
+         std::string id, name, password, branch;
+         while (getline(inFile, id, ',') && getline(inFile, name, ',')
+          && getline(inFile, password, ',') && getline(inFile, branch)) {
+             creds.push_back(Credentials(id, name, password, branch));
+         }
+         inFile.close();
+     } else {
+         std::cerr << "Unable to open teller file teller.cpp line 105." << endl;
+     }
+     return creds;
+    
 }
-bool Teller::authenticate(string id, string pass) {
-    return (id == tellerID && encrypt(pass) == encryptedPassword);
+
+
+
+bool Teller::authenticate(string id, string password) {
+    return (id == tellerID && encrypt(password) == encryptedPassword);
 
 }
 
