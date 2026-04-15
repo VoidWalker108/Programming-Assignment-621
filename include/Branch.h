@@ -6,6 +6,16 @@
 #include <string>
 using namespace std;
 
+
+/*Consider:
+
+struct Branch{
+string code;
+string name;
+string location
+};
+
+            */
 class Branch {
 public:
     string branchCode;
