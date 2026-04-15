@@ -34,7 +34,8 @@ class Credentials {
     Credentials(string id="", string name="", string password="", string branch="");
     int Creat();
     int Read();
-    string encryptDecrypt(const string &input);
+    std::string encryptDecrypt(const std::string &input);
+    bool verifyLogin(const std::string &tellerId, const std::string &password, std::string &outName, std::string &outBranchCode);
     std::vector<Credentials> ReadAll();
     std::string id, name, password, branch;
 };

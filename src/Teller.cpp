@@ -9,6 +9,7 @@
 #include <iomanip>
 #include <string>
 #include <cstring>
+#include <limits>
 string encrypt(const string &input) {
     string encrypted = input;
     for (char c : input) encrypted.push_back(c+3);
@@ -38,14 +39,35 @@ std::string Credentials::encryptDecrypt(const std::string& data) {
     return output;
 }
 
-struct User {
+static std::string getTellerDataPath() {
+    std::ifstream test;
+    test.open("teller.dat", std::ios::binary);
+    if (test.is_open()) {
+        test.close();
+        return "teller.dat";
+    }
+    test.open("src/teller.dat", std::ios::binary);
+    if (test.is_open()) {
+        test.close();
+        return "src/teller.dat";
+    }
+    test.open("../teller.dat", std::ios::binary);
+    if (test.is_open()) {
+        test.close();
+        return "../teller.dat";
+    }
+    return "teller.dat";
+}
+
+struct UserRecord {
+    char tellerID[20];
     char username[50];
     char password[50];
-
+    char branchCode[20];
 };
 
 int Credentials::Creat() {
-    User u;
+    UserRecord u;
     std::string id, uname, password, branch;
     std::cout << "Enter Teller ID: ";
     std::cin >> id;
@@ -57,23 +79,35 @@ int Credentials::Creat() {
     std::cout << "Enter Branch code: ";
     std::cin >> branch;
 
-    string encrypedPass = encryptDecrypt(password);
-    
+    std::string encryptedPass = encryptDecrypt(password);
 
-    strncpy(u.username, uname.c_str(), sizeof(u.username));
-    strncpy(u.password, encrypedPass.c_str(), sizeof(u.password));
+    strncpy(u.tellerID, id.c_str(), sizeof(u.tellerID) - 1);
+    u.tellerID[sizeof(u.tellerID) - 1] = '\0';
+    strncpy(u.username, uname.c_str(), sizeof(u.username) - 1);
+    u.username[sizeof(u.username) - 1] = '\0';
+    strncpy(u.password, encryptedPass.c_str(), sizeof(u.password) - 1);
+    u.password[sizeof(u.password) - 1] = '\0';
+    strncpy(u.branchCode, branch.c_str(), sizeof(u.branchCode) - 1);
+    u.branchCode[sizeof(u.branchCode) - 1] = '\0';
 
-    std::ofstream outFile("teller.dat", std::ios::binary);
+    std::string filePath = getTellerDataPath();
+    std::ofstream outFile(filePath, std::ios::binary | std::ios::app);
+    if (!outFile.is_open()) {
+        std::cerr << "Unable to open " << filePath << " for writing." << std::endl;
+        return -1;
+    }
+
     outFile.write(reinterpret_cast<char*>(&u), sizeof(u));
     outFile.close();
 
-    std::cout << "Teller credentials saved successfully." << endl;
+    std::cout << "Teller credentials saved successfully." << std::endl;
     return 0;
 }//Dat file creation and XOR encryption [end]
 
 int Credentials::Read() { //decrypting and reading from dat file
-    User u;
-    std::ifstream inFile("teller.dat", std::ios::binary);
+    UserRecord u;
+    std::string filePath = getTellerDataPath();
+    std::ifstream inFile(filePath, std::ios::binary);
     if (inFile.is_open()) {
         inFile.read(reinterpret_cast<char*>(&u), sizeof(u));
         inFile.close();
@@ -82,11 +116,31 @@ int Credentials::Read() { //decrypting and reading from dat file
         std::cout << "Login Username: " << u.username << std::endl;
         std::cout << "Login Password: " << decryptedPass << std::endl;
     }
-     else {
-        
+    else {
         std::cerr << "Unable to open teller.dat file." << std::endl;
     }
     return 0;
+}
+
+bool Credentials::verifyLogin(const std::string &tellerId, const std::string &password, std::string &outName, std::string &outBranchCode) {
+    UserRecord u;
+    std::string filePath = getTellerDataPath();
+    std::ifstream inFile(filePath, std::ios::binary);
+    if (!inFile.is_open()) {
+        return false;
+    }
+
+    while (inFile.read(reinterpret_cast<char*>(&u), sizeof(u))) {
+        std::string storedId(u.tellerID);
+        std::string storedPassword(encryptDecrypt(std::string(u.password)));
+        if (tellerId == storedId && password == storedPassword) {
+            outName = std::string(u.username);
+            outBranchCode = std::string(u.branchCode);
+            return true;
+        }
+    }
+
+    return false;
 }
 
  //Demo teller list

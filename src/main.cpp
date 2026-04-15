@@ -14,105 +14,86 @@
 using namespace std;
 
 int main() {
-    vector<Teller> tellers;
     vector<Account*> accounts;
-    vector<Branch> branches;
+    vector<Branch> branches = Branch().getBranches();
     vector<Transaction> transactions;
-    
-
-
-    
 
     cout << "=== Multi-Branch Banking Management System ===" << endl;
     cout << "1. Select Customer\n";
     cout << "2. Select Teller\n";
     int number;
-    
-        cout << "Enter choice (1 or 2): ";
-        cin >> number;
+
+    cout << "Enter choice (1 or 2): ";
+    cin >> number;
 
     if (number == 0) {
         Credentials credentials;
-        auto tellerCreation = credentials.Creat();
+        credentials.Creat();
+        return 0;
     }
-
-    if (number == 1) {  //Need to create a customer file and store details.
-        
-       
+    else if (number == 1) {  //Need to create a customer file and store details.
+        // Customer functionality not implemented yet.
+        cout << "Customer functionality is not available yet." << endl;
+        return 0;
     }
-        
-        
+    else if (number == 2) {
+        string tellerId;
+        string tellerPassword;
+        cout << "Enter Teller ID: ";
+        cin >> tellerId;
+        cout << "Enter Password: ";
+        cin >> tellerPassword;
 
-    //Teller authentication and login
-     else if (number == 2) {
-         auto tellerList = Credentials().ReadAll();
-        string id, pass;
-        cout << "\n--Teller Login--\n" ;
-         cout << "Teller ID: ";
-         cin >> id;
-         cout << "Password: ";
-         cin >> pass;
+        Credentials credentials;
+        string tellerName;
+        string branchCode;
+        if (!credentials.verifyLogin(tellerId, tellerPassword, tellerName, branchCode)) {
+            cout << "Invalid credentials!" << endl;
+            return 0;
+        }
 
-         //Logged in (Teller) with teller menu access.
-         bool authenticated = false;
-    for (auto &t : tellers) {
+        string branchName = "Unknown";
         for (auto &b : branches) {
-            if (t.authenticate (id, pass)) {
-                authenticated = true;
-                cout << "Welcome, " << t.getName() << "!" << endl;
-                cout << "Branch: " << b.getBranchName() << endl;
-                cout << "\n--- Teller Menu ---\n";
-                cout << "1. Create Account\n";
-                cout << "2. View Customer Details\n";
-                cout << "3. Process Transactions\n";
-                cout << "4. Generate Reports\n";
-                cout << "Enter choice (1-4): ";
-
-                cin >> number;
-                
-                //Account creation 
-                if (number == 1) {
-                    cout << "\nAccount creation selected.\n" << endl;
-                    cout << "Enter account type (Savings, FixedDeposit, Student, Cheque): ";
-                    string accType;
-                    cin >> accType;
-
-                    
-
-                }
-                 else if (number == 2) {
-                    cout << "\nView customer details selected.\n" << endl;
-                    // Implement customer details viewing logic here
-                }
-                 else if (number == 3) {
-                    cout << "\nProcess transactions selected.\n" << endl;
-                    // Implement transaction processing logic here
-                }
-                 else if (number == 4) {
-                    cout << "\nGenerate reports selected.\n" << endl;
-                    // Implement report generation logic here
-                }
-                 else {
-                    cout << "\nInvalid choice!\n" << endl;
-                }
-
+            if (b.getBranchCode() == branchCode) {
+                branchName = b.getBranchName();
                 break;
             }
         }
-    }
 
-    if (!authenticated) {
-        cout << "Invalid credentials!" << endl;
-        return 0;
-    }
+        cout << "Welcome, " << tellerName << "!" << endl;
+        cout << "Branch: " << branchName << endl;
+        cout << "\n--- Teller Menu ---\n";
+        cout << "1. Create Account\n";
+        cout << "2. View Customer Details\n";
+        cout << "3. Process Transactions\n";
+        cout << "4. Generate Reports\n";
+        cout << "Enter choice (1-4): ";
 
-    }
+        cin >> number;
 
+        if (number == 1) {
+            cout << "\nAccount creation selected.\n" << endl;
+            cout << "Enter account type (Savings, FixedDeposit, Student, Cheque): ";
+            string accType;
+            cin >> accType;
+        }
+        else if (number == 2) {
+            cout << "\nView customer details selected.\n" << endl;
+        }
+        else if (number == 3) {
+            cout << "\nProcess transactions selected.\n" << endl;
+        }
+        else if (number == 4) {
+            cout << "\nGenerate reports selected.\n" << endl;
+        }
+        else {
+            cout << "\nInvalid choice!\n" << endl;
+        }
+    }
     else {
         cout << "Invalid choice!" << endl;
         return 0;
     }
-    
 
     //Example account registration
    
