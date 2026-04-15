@@ -1,15 +1,52 @@
 
 
 #include "Account.h"
-#include "SavingsAccount.h"
-#include "FixedDepositAccount.h"    
-#include "StudentAccount.h"
-#include "ChequeAccount.h"
+
 #include "Branch.h"
 #include <iostream>
-#include <cstdlib>  
-#include <ctime>   
+#include <stdexcept>
+ 
 using namespace std;
+
+ Account::Account( string accNum, string fname, string sname, string id, string contact, string em, string addr, 
+    string dob, string accType, double initDep, string branch, string pin, double bal ) {
+    accountNumber = accNum;
+    firstName = fname;
+    surname = sname;
+    idNumber = id;
+    contactNumber = contact;
+    email = em;
+    address = addr;
+    dateOfBirth = dob;
+    accountType = accType;
+    initialDeposit = initDep;
+    branchCode = branch;
+    encryptedPin = pin;
+    balance = bal;
+    //Account creation  
+}
+
+
+
+void Account::deposit(double amount) {
+     balance += amount;
+    }
+
+void Account::withdraw (double amount) {
+    if (amount <= balance) {
+    balance -= amount;
+    }
+    else cout << "Insufficient Funds!" << endl;
+
+}
+
+
+bool Account::verifyPin(string pin){
+    return decrypt(encryptedPin) == pin;
+}
+
+
+
 
 string Account::generateAccountNumber() {
     static int counter = 1000;
@@ -49,27 +86,13 @@ string accNumGen(string accType /* accNum - unused for now */) {  // Changed ret
 }
 
 
-    Account::Account( string generatedAccNum, string accType, string name, string pin, double bal, string branch) {
-    accountNumber = generatedAccNum;
-    accountType = accType;
-    fullName = name;
-    pinEncrypted = pin;
-    balance = bal;
-    branchCode = branch;
-}
+   
 
 
 
-
-void Account::deposit(double amount) { balance += amount;}
-void Account::withdraw (double amount) {
-    if (amount <= balance) balance -= amount;
-    else cout << "Insufficient Funds!" << endl;
-
-}
 
 void Account::display() {
-    cout<< "Account: " << accountNumber << " |  Name: " << fullName
+    cout<< "Account: " << accountNumber << " |  Name: " << firstName + " " + surname
         << "  |  Balance: " << balance << endl;
 }
 
@@ -78,7 +101,7 @@ string Account::getAccountNumber() {
     return accountNumber;
 }
 string Account:: getPIN() {
-    return decrypt(pinEncrypted);
+    return decrypt(encryptedPin);
 }
 
 string getNumGen(string accNum) {
