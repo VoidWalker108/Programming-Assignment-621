@@ -36,7 +36,7 @@ void Account::withdraw (double amount) {
     if (amount <= balance) {
     balance -= amount;
     }
-    else cout << "Insufficient Funds!" << endl;
+    else cout << "Insufficient Funds!" << endl; //Can also add to run when a runtime error occurs.
 
 }
 

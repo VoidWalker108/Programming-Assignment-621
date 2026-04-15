@@ -51,13 +51,13 @@ class Account {
 
     virtual void deposit(double amount);
     virtual void withdraw(double amount);
-    virtual void calculateInterest() = 0;
+    virtual void calculateInterest() = 0; //interest will be calc differently for different acc types.
 
     bool verifyPin(string pin);
     void setPin(string pin) { encryptedPin = decrypt(pin); }
 
 
-    
+
     void display();
     string getAccountNumber();
     string getPIN();
