@@ -18,7 +18,7 @@ string location
             */
 class Branch {
 public:
-    string branchCode;
+    string branchCode; //For branch details
     string branchName;
     string location;
     

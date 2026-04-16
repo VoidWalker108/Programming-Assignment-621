@@ -9,5 +9,5 @@ ChequeAccount::ChequeAccount( string accNum, string fname, string sname, string 
 
 
     void ChequeAccount::calculateInterest() {
-        balance += balance * 0.02;
+        balance += balance * 0.02; //Non specific interest rate (random value)
     }
