@@ -14,9 +14,7 @@ class ChequeAccount : public Account {
     ChequeAccount(string accNum, string fname, string sname, string id, string contact, string em, string addr, 
         string dob, string accType, double initDep, string branch, string pin, double bal);
 
-        void calculateInterest() override {
-            balance += balance * interestRate; //Double check this**
-        }
+        void calculateInterest() override;
 };
 
 #endif

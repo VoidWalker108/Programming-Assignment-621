@@ -42,7 +42,7 @@ void Account::withdraw (double amount) {
 
 
 bool Account::verifyPin(string pin){
-    return decrypt(encryptedPin) == pin;
+    return decryptPin(encryptedPin) == pin;
 }
 
 
