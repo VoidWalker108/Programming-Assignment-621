@@ -54,7 +54,7 @@ class Account {
     virtual void calculateInterest() = 0; //interest will be calc differently for different acc types.
 
     bool verifyPin(string pin);
-    void setPin(string pin) { encryptedPin = decrypt(pin); }
+    void setPin(string pin) { encryptedPin = encryptPin(pin); }
 
 
 

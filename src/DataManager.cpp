@@ -10,6 +10,8 @@
 #include "StudentAccount.h"
 #include "Utils.h"
 
+#include "Transaction.h"
+
 using namespace std;
 
 #ifndef  _WIN32 //A cool little feature I found that can the code cross-platform compatible.
@@ -171,6 +173,7 @@ size_t len;
 
         file.read(reinterpret_cast<char*> (&bal), sizeof(double));
 
+
         Account* acc = nullptr;
         string pin = decryptPin(encryptPin);
 
@@ -191,4 +194,220 @@ size_t len;
 
         file.close();
         return customers;
-    } //line 154
+    } 
+}
+
+    void DataManager::saveTransactions(const vector<Transaction>& transactions, const string& filename) {
+        ensureDirectoryExists(filename);
+        ofstream file(filename, std::ios::binary);
+        if (!file) {
+            cerr << "Error opening file for write:" << filename<< endl;
+            return;
+        }
+
+        size_t size = transactions.size(); //transaction info (type, account number, date, and description.)
+        file.write(reinterpret_cast<const char* > (&size), sizeof(size_t));
+        for (const auto& t: transactions) {
+            size_t len =t.type.length();
+            file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
+            file.write(t.type.c_str(), len);
+
+            file.write(reinterpret_cast<const char*> (&t.amount), sizeof(double));
+             len = t.accountNumber.length();
+             file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
+             file.write(t.accountNumber.c_str(), len);
+
+            len= t.date.length();
+            file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
+            file.write(t.date.c_str(), len);
+
+            len = t.description.length();
+             file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
+            file.write(t.description.c_str(), len);
+        }
+        file.close();
+    }
+
+
+    vector<Transaction> DataManager::loadTransactions( const string& filename) { //For performing and saving transactions.
+        vector<Transaction> transactions;
+        ifstream file(filename, std::ios::binary);
+        if (!file) {
+            cerr<< "Warning, file not found! :" <<filename << ". starting with no transactions." << endl;
+            return transactions;
+        }
+
+        size_t size =0;
+        file.read (reinterpret_cast< char*> (&size), sizeof(size_t));
+        if (!file || size==0) {
+            file.close();
+            return transactions;
+        }
+
+        for (size_t i= 0; i <size; i++) {
+            Transaction t;
+            size_t len;
+            file.read(reinterpret_cast <char*> (&len), sizeof(size_t));
+            t.type.resize(len);
+            file.read(&t.type[0], len);
+
+            file.read(reinterpret_cast <char*> (&t.amount), sizeof(double));
+            t.type.resize(len);
+            t.accountNumber.resize(len);
+            file.read(&t.accountNumber[0], len);
+
+
+            file.read(reinterpret_cast <char*> (&len), sizeof(size_t));
+            t.date.resize(len);
+            file.read(&t.date[0], len);
+
+             file.read(reinterpret_cast <char*> (&len), sizeof(size_t));
+            t.description.resize(len);
+            file.read(&t.description[0], len);
+
+            transactions.push_back(t);
+
+
+            
+
+        }
+        file.close();
+
+        return transactions;
+    }
+
+
+    void DataManager::saveBranches(const vector<Branch>& branches, const string& filename)  {
+        ensureDirectoryExists(filename);
+        ofstream file(filename, std::ios::binary);
+        if(!file) {
+            cerr << "Error opening file for writing: " << filename<< endl; //For saving branches.
+            return;
+        }
+
+        size_t size =branches.size();
+        file.write(reinterpret_cast<const char*>(&size), sizeof(size_t));
+        for (const auto& b: branches)  {
+
+            size_t len= b.code.length();
+            file.write(reinterpret_cast <const char*> (&len), sizeof(size_t));
+            file.write(b.code.c_str(), len);
+
+            len= b.name.length();
+            file.write(reinterpret_cast <const char*> (&len), sizeof(size_t));
+            file.write(b.name.c_str(), len);
+
+            len= b.location.length();
+            file.write(reinterpret_cast <const char*> (&len), sizeof(size_t));
+            file.write(b.location.c_str(), len);
+
+        }
+
+        file.close();
+    }
+
+
+    vector<Branch> DataManager::loadBranches(const string& filename) {
+        vector<Branch> branches;
+        ifstream file(filename, std::ios::binary);
+        if (!file) {
+            cerr << "Warning, file not found: " <<filename << ".Starting with no branches." << endl; //This is for testing purposes to see whether it will run.
+        } //Note: Remove "starting with no branches" submission**
+
+        size_t size=0;
+        file.read(reinterpret_cast<char*> (&size), sizeof(size_t));
+        if (!file || size ==0) {
+            file.close();
+            return branches;
+        }
+
+        for (size_t i=0; i < size; i++) {
+            Branch b;
+            size_t len;
+            file.read(reinterpret_cast< char*> (&len), sizeof(size_t));
+            b.code.resize(len);
+            file.read(&b.code[0], len);
+
+            file.read(reinterpret_cast <char*> (&len), sizeof(size_t));
+            b.name.resize(len);
+            file.read(&b.name[0], len);
+
+            file.read(reinterpret_cast<char*> (&len), sizeof(size_t));
+            b.location.resize(len);
+            file.read(&b.location[0], len);
+            branches.push_back(b);
+
+        }
+        file.close();
+        return branches;
+
+    } 
+
+    void DataManager::saveTellers(const vector<Teller>& tellers, const string& filename)  {
+        ensureDirectoryExists(filename);
+        ofstream file(filename, std::ios::binary);
+        if (!file) {
+            cerr << "Error opening file: " << filename<< endl;
+            return;
+        }
+
+        size_t size= tellers.size();
+        file.write(reinterpret_cast <const char*> (&size), sizeof(size_t));
+        for (const auto& t : tellers) {
+            size_t len = t.getUsername().length();
+            file.write(reinterpret_cast<const char*>(&len), sizeof(size_t));
+        file.write(t.getUsername().c_str(), len);
+
+        len = t.getEncryptedPassword().length();
+        file.write(reinterpret_cast<const char*>(&len), sizeof(size_t));
+        file.write(t.getEncryptedPassword().c_str(), len);
+
+         len = t.getBranchCode().length();
+        file.write(reinterpret_cast<const char*>(&len), sizeof(size_t));
+        file.write(t.getBranchCode().c_str(), len);
+
+         int attempts = t.getLoginAttempts();
+        file.write(reinterpret_cast<const char*>(&attempts), sizeof(int));
+
+        }
+        file.close();
+    }
+
+
+ vector<Teller> DataManager::loadTellers(const string& filename) {
+    vector<Teller> tellers;
+    ifstream file(filename, std::ios::binary);
+    if (!file) {
+         cerr << "Warning: file not found: " << filename << ". Starting with no tellers." << endl;
+        return tellers;
+    }
+    size_t size = 0;
+    file.read(reinterpret_cast<char*>(&size), sizeof(size_t));
+    if (!file || size == 0) {
+        file.close();
+        return tellers;
+    }
+    for (size_t i = 0; i < size; i++) {
+        string user, pass, branch;
+        int attempts;
+        size_t len;
+        file.read(reinterpret_cast<char*>(&len), sizeof(size_t));
+        user.resize(len);
+        file.read(&user[0], len);
+
+         file.read(reinterpret_cast<char*>(&len), sizeof(size_t));
+        pass.resize(len);
+        file.read(&pass[0], len);
+
+         file.read(reinterpret_cast<char*>(&len), sizeof(size_t));
+        branch.resize(len);
+        file.read(&branch[0], len);
+
+        file.read(reinterpret_cast<char*>(&attempts), sizeof(int));
+        Teller t(user, decryptPin(pass), branch);
+        //How to add lockout??
+        tellers.push_back(t);
+    }
+    file.close();
+    return tellers;
+}

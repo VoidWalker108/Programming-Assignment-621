@@ -1,19 +1,23 @@
 
-
 #ifndef FIXEDDEPOSITACCOUNT_H
-#define FEXEDDEPOSITACCOUNT_H
+#define FIXEDDEPOSITACCOUNT_H
+
+
+
 #include "Account.h"
-using namespace std;
+
 
 class FixedDepositAccount : public Account {
-    private:
+private:
     double interestRate = 0.07;
 
-    public:
-    FixedDepositAccount(string accNum, string fname, string sname, string id, string contact, 
-    string em, string addr, string dob, double initDep, string branch, string pin);
-    using Account::Account;
+
+public:
+    FixedDepositAccount(std::string accNum, std::string fname, std::string sname, std::string id, std::string contact, 
+        std::string em, std::string addr, std::string dob, string accType, double initDep, std::string branch, std::string pin, double bal);
     void calculateInterest() override;
 };
 
+
 #endif
+

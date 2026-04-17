@@ -7,27 +7,55 @@
 #include <fstream>
 #include <iostream>
 #include "Customer.h"
-using namespace std;
+//I had "using namespace as std", howwever it gave errors, hence I used std::
 
 class Teller {
     private:
-    string tellerID;
-    string fullName;
-    string encryptedPassword;
-    string branchCode;
+    std::string tellerID;
+    std::string fullName;
+    std::string encryptedPassword;
+    std::string branchCode;
+    std::string username;
+    int loginAttempts;
     
 
     public:
     
     
 
-    Teller(string id="", string name="", string password="", string branch="");
-    bool authenticate(string id, string password);
-    string getBranchCode();
-    string getName();
+    Teller(std::string user= "", std::string id="", std::string name="", std::string password="", std::string branch="");
+    bool authenticate(std::string id, std::string password);
+
+    std::string getUsername() const {
+        return username;
+    }
+    std::string getBranchCode() const {
+        return branchCode;
+    }
+    std::string getEncryptedPassword() const { return encryptedPassword;}
+
+    int getLoginAttempts() const {
+        return loginAttempts;
+    }
+
+    bool authenticate(std::string pass);
+
+    void resetAttempts() {
+        loginAttempts= 0;
+    }
+
+    void incrementAttempts() {
+        loginAttempts++; }
+
+        bool islocked() {
+            return loginAttempts >=3;
+        }
+    }
+   ;
+    
     std::vector<Teller> getTellers();
     std::vector<Customer> getAccReg();
-};
+
 
 class Credentials {
     public:

@@ -6,7 +6,7 @@
 #include <string>
 using namespace std;
 
-class Customer {
+class Customer { //Customer creation  
     private:
     string accountNumber;
     string fullName;
