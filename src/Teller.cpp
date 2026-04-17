@@ -10,18 +10,30 @@
 #include <string>
 #include <cstring>
 #include <limits>
+
+
+
 string encrypt(const string &input) {
     string encrypted = input;
     for (char c : input) encrypted.push_back(c+3);
     return encrypted;
 }
 
-Teller::Teller(string id, string name, string password, string branch) {
-    tellerID = id;
-    fullName = name;
-    encryptedPassword = encrypt(password);
-    branchCode = branch;
-}
+Teller::Teller(string user, string password, string branch)
+    : username(user), encryptedPassword(encryptPin(password)), branchCode(branch), loginAttempts(0) {} 
+
+    bool Teller::authenticate(std::string password) {
+        if (islocked()) return false;
+        if (decryptPin(encryptedPassword) == password) {
+            resetAttempts();
+            return true;
+        } else{
+            incrementAttempts();
+            return false;
+        }
+    }
+    
+    
 
 Credentials::Credentials(string id, string name, string password, string branch)
     : id(id), name(name), password(password), branch(branch) {}
@@ -170,25 +182,8 @@ bool Teller::authenticate(string id, string password) {
 
 }
 
-string Teller::getBranchCode() {
-    return branchCode;
-}
-string Teller::getName(){
-    return fullName;
-}
-
-    vector<Customer> Teller::getAccReg() {
-    vector<Customer> accReg;
-    
-    // Generate a new account number
-    string accountNumber = Account::generateAccountNumber();
-    
-    // Create Customer with proper args (based on Customer.h members)
-    // Assuming you have/get the required values; replace placeholders
-    Customer newCust(accountNumber, "Full Name", 12345, 987654321, "email@example.com", "Address", 19900101, "Savings", "BR001", 1234);
-    accReg.push_back(newCust);
-    
-    return accReg;
-}
 
 
+
+
+   
