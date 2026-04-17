@@ -19,92 +19,7 @@
 using namespace std;
 using std::cout; //Was getting a "cout is ambiguous error", hence this fix.
 
-//Int Main Begins ***
-int main() {
-    loadData();
 
-    int choice;
-    while(true) {
-    
-    
-
-    cout << "=== Multi-Branch Banking Management System ===" << endl;
-    cout << "1. Select Teller Login\n";
-    cout << "2. Select Customer Login\n";
-    cout << "3. Exit\n";
-    
-
-    cout << "Enter choice (1 or 2): ";
-    cin >> choice;
-
-    if (choice == 0) {
-        Credentials credentials;
-        credentials.Creat();
-        return 0;
-    }
-    else if (choice == 1) {  
-        tellerLogin();
-        if (currentTeller) {
-            while (currentTeller) {
-
-        
-        cout << "\n--- Teller Menu ---\n";
-        cout << "1. Register New Customer\n";
-        cout << "2. View Customer Details\n";
-        cout << "3. Process Transactions\n";
-        cout << "4. Generate Reports\n";
-        cout << "5. Logout\n";
-        cout << "Enter choice (1-5): ";
-
-        cin >> choice;
-
-        if (choice == 1) registerCustomer(); //This was undefined at first. It gave me a direction on naming functions and how to code it.
-        else if (choice == 2) viewCustomerDetails();
-        else if (choice == 3) processTransaction();
-        else if (choice == 4) generateReports();
-        else if (choice == 5) {
-            currentTeller= nullptr;
-            break;
-        }
-
-            }
-        }
-    }
-    else if (choice == 2) {
-        customerLogin();
-        if(currentCustomer) {
-            while(currentCustomer) {
-                cout << "Customer Menu\n";
-                cout << "1. View Balance\n";
-                cout << "2. Perform Transactionss\n";
-                cout << "3. View statements\n";
-                cout << "4. Change PIN\n";
-                cout << "5. Logout\n";
-                cin >> choice;
-
-                if (choice == 1) viewBalance();
-                else if (choice ==2) performTransaction();
-               else  if (choice == 3) viewStatement();
-                else if (choice ==4) changePin();
-                else if (choice ==5) {
-                    currentCustomer =nullptr;
-                    break;
-                }
-
-            }
-        }
-           
-        }
-
-        else if (choice == 3) break;
-
-        saveData();
-        for (auto* acc : customers) delete acc;
-        return 0;
-    }
-}
-
-//Int Main end ***
 
 
 vector<Account*> customers;
@@ -436,3 +351,89 @@ void viewStatement() {
     std::cout << "PIN changed." << std::endl;
 }
 
+//Int Main Begins ***
+int main() {
+    loadData();
+
+    int choice;
+    while(true) {
+    
+    
+
+    cout << "=== Multi-Branch Banking Management System ===" << endl;
+    cout << "1. Select Teller Login\n";
+    cout << "2. Select Customer Login\n";
+    cout << "3. Exit\n";
+    
+
+    cout << "Enter choice (1 or 2): ";
+    cin >> choice;
+
+    if (choice == 0) {
+        Credentials credentials;
+        credentials.Creat();
+        return 0;
+    }
+    else if (choice == 1) {  
+        tellerLogin();
+        if (currentTeller) {
+            while (currentTeller) {
+
+        
+        cout << "\n--- Teller Menu ---\n";
+        cout << "1. Register New Customer\n";
+        cout << "2. View Customer Details\n";
+        cout << "3. Process Transactions\n";
+        cout << "4. Generate Reports\n";
+        cout << "5. Logout\n";
+        cout << "Enter choice (1-5): ";
+
+        cin >> choice;
+
+        if (choice == 1) registerCustomer(); //This was undefined at first. It gave me a direction on naming functions and how to code it.
+        else if (choice == 2) viewCustomerDetails();
+        else if (choice == 3) processTransaction();
+        else if (choice == 4) generateReports();
+        else if (choice == 5) {
+            currentTeller= nullptr;
+            break;
+        }
+
+            }
+        }
+    }
+    else if (choice == 2) {
+        customerLogin();
+        if(currentCustomer) {
+            while(currentCustomer) {
+                cout << "Customer Menu\n";
+                cout << "1. View Balance\n";
+                cout << "2. Perform Transactionss\n";
+                cout << "3. View statements\n";
+                cout << "4. Change PIN\n";
+                cout << "5. Logout\n";
+                cin >> choice;
+
+                if (choice == 1) viewBalance();
+                else if (choice ==2) performTransaction();
+               else  if (choice == 3) viewStatement();
+                else if (choice ==4) changePin();
+                else if (choice ==5) {
+                    currentCustomer =nullptr;
+                    break;
+                }
+
+            }
+        }
+           
+        }
+
+        else if (choice == 3) break;
+
+        saveData();
+        for (auto* acc : customers) delete acc;
+        return 0;
+    }
+}
+
+//Int Main end ***

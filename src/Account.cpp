@@ -1,7 +1,7 @@
 
 
 #include "Account.h"
-
+#include "Utils.h"
 #include "Branch.h"
 #include <iostream>
 #include <stdexcept>
@@ -70,24 +70,6 @@ string accType(string accType) {
     else accType = "Invalid";  // Or handle error
     return accType;
 }
-
-
-string accNumGen(string accType /* accNum - unused for now */) {  // Changed return type to string; commented out unused param
-    // Seed rand once at program start (e.g., in main) if not already done
-    srand(time(0));
-    
-    auto branches = Branch().getBranchCode();  // Assumes default Branch has data; consider passing a specific branch
-    
-    string prefix = accType.substr(0, 3);
-    string middle = branches.substr(0, 3);
-    string generatedAccNum = prefix + middle + to_string(rand() % 10000);
-    
-    return generatedAccNum;  // Return the generated string
-}
-
-
-   
-
 
 
 
