@@ -7,11 +7,15 @@ using namespace std;
 
 struct Transaction {
    
-    string accountNumber;
-    string accType;
-    double amount;
-    string date;
+    string type;
 
+    double amount;
+    string accountNumber;
+    string date;
     string description;
+
+    
 };
+
+
 #endif

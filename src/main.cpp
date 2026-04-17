@@ -84,7 +84,7 @@ int main() {
 
                 if (choice == 1) viewBalance();
                 else if (choice ==2) performTransaction();
-               else  if (choice == 3) viewStatements();
+               else  if (choice == 3) viewStatement();
                 else if (choice ==4) changePin();
                 else if (choice ==5) {
                     currentCustomer =nullptr;
@@ -123,8 +123,16 @@ void loadData() {
 }
 
 
-void tellerLogin() {
-    string user, password;
+void saveData() {
+    DataManager::saveCustomers(customers);
+    DataManager::saveBranches(branches);
+    DataManager::saveTellers(tellers);
+    DataManager::saveTransactions(transactions);
+}
+
+
+void tellerLogin() { //Decrypt from teller.dat and run here
+    string user, password; //Also need a while loop to parse through teller.dat
     cout << "Username: ";
     cin >> user;
     cout << "Password: ";
@@ -394,7 +402,7 @@ void viewStatement() {
 
     for (const auto& t : transactions) {
         if (t.accountNumber == currentCustomer->getAccountNumber()) {
-            cout << t.accType << " " << t.amount << " " << t.date << endl;
+            cout << t.type << " " << t.amount << " " << t.date << endl;
 
 
         }
