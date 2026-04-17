@@ -8,7 +8,7 @@ using namespace std;
 struct Transaction {
    
     string accountNumber;
-    string type;
+    string accType;
     double amount;
     string date;
 
