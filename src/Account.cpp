@@ -21,7 +21,7 @@ using namespace std;
     accountType = accType;
     initialDeposit = initDep;
     branchCode = branch;
-    encryptedPin = pin;
+    encryptedPin = encryptPin(pin);
     balance = bal;
     //Account creation  
 }

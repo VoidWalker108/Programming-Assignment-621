@@ -5,6 +5,7 @@
 #include <string>
 #include <limits>
 #include <algorithm>
+#include <direct.h>
 #include "Teller.h"
 #include "SavingsAccount.h"
 #include "FixedDepositAccount.h"
@@ -31,10 +32,10 @@ Account* currentCustomer = nullptr;
 
 
 void loadData() {
-    DataManager::saveCustomers(customers);
-    DataManager::saveBranches(branches);
-    DataManager::saveTellers(tellers);
-    DataManager::saveTransactions(transactions);
+    customers = DataManager::loadCustomers();
+    branches = DataManager::loadBranches();
+    tellers = DataManager::loadTellers();
+    transactions = DataManager::loadTransactions();
 }
 
 
@@ -47,11 +48,15 @@ void saveData() {
 
 
 void tellerLogin() { //Decrypt from teller.dat and run here
+    
+
+    
     string user, password; //Also need a while loop to parse through teller.dat
     cout << "Username: ";
-    cin >> user;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Clear input buffer
+    getline(cin, user);
     cout << "Password: ";
-    cin >> password;
+    getline(cin, password);
 
     for (auto& t : tellers) {
         if (t.getUsername() == user && t.authenticate(password)) {
@@ -134,7 +139,8 @@ cout << "Address: ";
 
 
     cout << "Account Type (Savings/Cheque/Fixed Deposit/Student): ";
-    cin >> accType;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Clear input buffer
+    getline(cin, accType);
     if (accType != "Savings" && accType != "Cheque" && accType != "Fixed Deposit" && accType != "Student") {
         cout << "Invalid type." << endl;
         return;
@@ -148,6 +154,8 @@ cout << "Address: ";
         cout << "Invalid amount." << endl;
         return;
     }
+
+    bal = initDep; // Set balance to initial deposit
 
     string branch = currentTeller->getBranchCode();
     string accNum = generateAccountNumber(accType, branch);
@@ -353,7 +361,14 @@ void viewStatement() {
 
 //Int Main Begins ***
 int main() {
+    _mkdir("data");
     loadData();
+
+    if (branches.empty()) {
+        branches.push_back({"B001", "Durban Branch", "Durban Central"}); //Its not encrypted, but its not sensitive info either. So I am leaving it as is for testing purposes.
+        branches.push_back({"B002", "Baker Street Branch", "London"});
+        branches.push_back({"B003", "Head Office", "Western Cape"});
+    }
 
     int choice;
     while(true) {
@@ -374,6 +389,8 @@ int main() {
         credentials.Creat();
         return 0;
     }
+   
+    
     else if (choice == 1) {  
         tellerLogin();
         if (currentTeller) {
@@ -430,10 +447,13 @@ int main() {
 
         else if (choice == 3) break;
 
-        saveData();
+    }
+
+    
+    saveData();
         for (auto* acc : customers) delete acc;
         return 0;
     }
-}
+
 
 //Int Main end ***

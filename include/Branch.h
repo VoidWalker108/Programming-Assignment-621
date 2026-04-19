@@ -6,14 +6,10 @@
 #include <string>
 using namespace std;
 
-
-
-
 struct Branch{
-string code;
-string name;
-string location;
-
+    string code;
+    string name;
+    string location;
 };
 
 #endif

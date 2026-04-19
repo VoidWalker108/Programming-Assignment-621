@@ -50,42 +50,42 @@ void DataManager::saveCustomers(const vector<Account*> & customers, const string
         file.write(accType.c_str(), len);
 
         string accNum = acc->getAccountNumber();
-       size_t len = accNum.length();
+        len = accNum.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(accNum.c_str(), len);
 
         string fname = acc-> getFirstName();
-        size_t len = fname.length();
+        len = fname.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(fname.c_str(), len);
 
         string sname = acc -> getSurname();
-         size_t len = sname.length();
+        len = sname.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(sname.c_str(), len);
 
         string id = acc-> getIDNumber();
-        size_t len = id.length();
+        len = id.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(id.c_str(), len);
 
         string contact = acc-> getContactNumber();
-       size_t  len = contact.length();
+        len = contact.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(contact.c_str(), len);
 
         string em = acc-> getEmail();
-        size_t len = em.length();
+        len = em.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(em.c_str(), len);
 
         string addr = acc->getAddress();
-        size_t len = addr.length();
+        len = addr.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(addr.c_str(), len);
 
         string dob = acc ->getDateOfBirth();
-        size_t len = dob.length();
+        len = dob.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(dob.c_str(), len);
 
@@ -93,12 +93,12 @@ void DataManager::saveCustomers(const vector<Account*> & customers, const string
         file.write(reinterpret_cast<const char*> (&bal), sizeof(double));
 
         string branch = acc->getBranchCode();
-        size_t len = branch.length();
+        len = branch.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(branch.c_str(), len);
 
         string encryptPin = acc-> getEncryptedPin();
-        size_t len = encryptPin.length();
+        len = encryptPin.length();
         file.write(reinterpret_cast<const char*> (&len), sizeof(size_t));
         file.write(encryptPin.c_str(), len);
     }
@@ -163,6 +163,8 @@ size_t len;
         dob.resize(len);
         file.read(&dob[0], len);
 
+        file.read(reinterpret_cast<char*> (&bal), sizeof(double));
+
         file.read(reinterpret_cast<char*> (&len), sizeof (size_t));
         branch.resize(len);
         file.read(&branch[0], len);
@@ -171,9 +173,6 @@ size_t len;
         encryptPin.resize(len);
         file.read(&encryptPin[0], len);
 
-        file.read(reinterpret_cast<char*> (&bal), sizeof(double));
-
-
         Account* acc = nullptr;
         string pin = decryptPin(encryptPin);
 
@@ -181,20 +180,19 @@ size_t len;
             acc = new SavingsAccount (accNum, fname, sname, id, contact, em, addr, dob, bal, branch, pin);
 
         } else if (accType == "Cheque") {
-            acc = new ChequeAccount (accNum, fname, sname, id, contact, em, addr, dob, bal, branch, pin);
+            acc = new ChequeAccount (accNum, fname, sname, id, contact, em, addr, dob, accType, bal, branch, pin, bal);
         }
         else if (accType == "Fixed Deposit") {
-            acc = new FixedDepositAccount (accNum, fname, sname, id, contact, em, addr, dob, bal, branch, pin);
+            acc = new FixedDepositAccount (accNum, fname, sname, id, contact, em, addr, dob, accType, bal, branch, pin, bal);
 
-         }else if (accType == "Student") {
+         } else if (accType == "Student") {
             acc = new StudentAccount (accNum, fname, sname, id, contact, em, addr, dob, bal, branch, pin);
 
         }
         if (acc) customers.push_back(acc);
-
-        file.close();
-        return customers;
-    } 
+    }
+    file.close();
+    return customers;
 }
 
     void DataManager::saveTransactions(const vector<Transaction>& transactions, const string& filename) {
@@ -252,10 +250,9 @@ size_t len;
             file.read(&t.type[0], len);
 
             file.read(reinterpret_cast <char*> (&t.amount), sizeof(double));
-            t.type.resize(len);
+            file.read(reinterpret_cast <char*> (&len), sizeof(size_t));
             t.accountNumber.resize(len);
             file.read(&t.accountNumber[0], len);
-
 
             file.read(reinterpret_cast <char*> (&len), sizeof(size_t));
             t.date.resize(len);
@@ -285,6 +282,9 @@ size_t len;
             return;
         }
 
+        
+
+
         size_t size =branches.size();
         file.write(reinterpret_cast<const char*>(&size), sizeof(size_t));
         for (const auto& b: branches)  {
@@ -293,15 +293,23 @@ size_t len;
             file.write(reinterpret_cast <const char*> (&len), sizeof(size_t));
             file.write(b.code.c_str(), len);
 
+          
+
             len= b.name.length();
             file.write(reinterpret_cast <const char*> (&len), sizeof(size_t));
             file.write(b.name.c_str(), len);
+
+
 
             len= b.location.length();
             file.write(reinterpret_cast <const char*> (&len), sizeof(size_t));
             file.write(b.location.c_str(), len);
 
+           
+           
+
         }
+        
 
         file.close();
     }

@@ -9,7 +9,7 @@ using namespace std;
 void Reports::generateDailyTransactionReport(const vector<Transaction>& transactions) {
     cout<< "Daily Transaction Report " << endl;
     for (const  auto& t : transactions) {
-        cout << "Type: " << t.accType << ", Amount: " << t.amount <<
+        cout << "Type: " << t.type << ", Amount: " << t.amount <<
         ", Date: " << t.date << ", Description: " << t.description  << endl;
 
 

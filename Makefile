@@ -16,9 +16,10 @@ LDFLAGS += -LC:/OpenSSL-Win64/lib -lssl -lcrypto
 SOURCES = $(SRC_DIR)/main.cpp \
           $(SRC_DIR)/Teller.cpp \
           $(SRC_DIR)/Account.cpp \
-          $(SRC_DIR)/Bank.cpp \
-          $(SRC_DIR)/Branch.cpp \
-          $(SRC_DIR)/Transaction.cpp \
+          $(SRC_DIR)/Customer.cpp \
+          $(SRC_DIR)/DataManager.cpp \
+          $(SRC_DIR)/Reports.cpp \
+          $(SRC_DIR)/Utils.cpp \
           $(SRC_DIR)/FileManager.cpp \
           $(SRC_DIR)/AccountType/SavingsAccount.cpp \
           $(SRC_DIR)/AccountType/ChequeAccount.cpp \
