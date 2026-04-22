@@ -53,7 +53,7 @@ void tellerLogin() { //Decrypt from teller.dat and run here
     
     string user, password; //Also need a while loop to parse through teller.dat
     cout << "Username: ";
-    cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Clear input buffer
+    cin.ignore(numeric_limits<streamsize>::max(), '\n' ); 
     getline(cin, user);
     cout << "Password: ";
     getline(cin, password);
@@ -181,6 +181,8 @@ cout << "Address: ";
 
     customers.push_back(acc);
     cout << "Account created. Account Number: " << accNum << ", PIN: " << pin << endl;
+
+    
 }
 
     

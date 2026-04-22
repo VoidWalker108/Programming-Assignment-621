@@ -31,6 +31,17 @@ class Customer { //Customer creation
     std::vector<Customer> getCustomers();
 };
 
+class CCredentials {
+    public:
+    CCredentials(string id="", string fullName="", int pin=0, string branch="");
+    int Create();
+    int CRead();
+    std::string encryptDecrypt(const std::string &input);
+    bool verifyLogin(const std::string &idNumber,  std::string &outName, const int &pin, std::string &outBranchCode);
+    std::vector<CCredentials> ReadAll();
+    std::string id, name, pin, branch;
+};
+
 
 
 
