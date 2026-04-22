@@ -1,5 +1,8 @@
 # Programming-Assignment-621
+
+
 Multi-branch Banking Management System in C++
+Student Number: 402500231
 
 1) How to Compile and run the system
 2) Default teller login credentials
@@ -7,10 +10,12 @@ Multi-branch Banking Management System in C++
 4) How customers log in and perform transactions
 
 1) HOW TO COMPILE AND RUN THE SYSTEM
- (needa figure this on eout soon)
+    
+    Open the build folder and run main.exe
+    The program will open in the terminal.
 
 
-2) DEFAULT TELLER LOGIN CREDENTIALS
+2) DEFAULT TELLER LOGIN CREDENTIALS (Username, Password)
    
     Teller 1
     ID: T001
@@ -43,22 +48,30 @@ Multi-branch Banking Management System in C++
     Once Logged in as a teller, select option 1 to create a new customer account.
     It will prompt you to fill in information and store it in the customer.dat file.
 
-        Test Customer account 1 (Savings):
-        First Name: Marty
-        Last Name McFly
-        Account Number: Savings-B001-50003
-         PIN: 50003
+    Once created, it will present the teller with the customer's account number and pin.
+
+    NOTE: the last 5 digits of the account number is also the pin. This makes it easy for testing purposes.
+    Changing the Pin works and is recommended for any new account creations.
+
+    Customer Pins can be viewed under "View Customer Details"
+    It requires the account number of the customer, and will provide the logged in teller with the requested information.
 
 
-        Test Customer Account 2 (Cheque):
-        First Name: Sherlock
-        Last Name: Holmes
-        Account Number: Cheque-B002-94610,
-         PIN: 94610
+4) Customer login and processes.
 
+    On the welcome page, select option 2 (Customer).
+    It will prompt the user for an account number.
 
-        Test Customer Account 3 (Fixed Deposit):
-        First Name: Userman
-        Last Name : Testing
-        Account Number: Fixed Deposit-B003-46433
-         PIN: 46433
+   ** NOTE, CUSTOMERS MUST BE CREATED IN ORDER TO LOG IN.
+   REFER TO " 3) CUSTOMER CREATION AND PIN VIEWING", ELSE IT WILL STATE 'NO ENTRY FOUND, FILE HAS NO CUSTOMERS.'
+
+   Enter the account number.
+   It will then ask for a PIN.
+
+   Default pin is last 5 digits of account number.
+
+   Once logged in, customer can:
+   View Balance
+   Perform Transactions
+   View Statements
+   Change PIN (Highly recommended for first time users)
