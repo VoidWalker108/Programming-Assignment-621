@@ -53,9 +53,7 @@ Student Number: 402500231
     NOTE: the last 5 digits of the account number is also the pin. This makes it easy for testing purposes.
     Changing the Pin works and is recommended for any new account creations.
 
-    Customer Pins can be viewed under "View Customer Details"
-    It requires the account number of the customer, and will provide the logged in teller with the requested information.
-
+    
 
 4) Customer login and processes.
 
