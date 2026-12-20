@@ -5,16 +5,17 @@
 #include <string>
 using namespace std;
 
-class Transaction {
-    private:
-    string accountNumber;
+struct Transaction {
+   
     string type;
+
     double amount;
+    string accountNumber;
     string date;
+    string description;
 
-    public:
-    Transaction(string acc, string t, double amt);
-    void display();
-
+    
 };
+
+
 #endif

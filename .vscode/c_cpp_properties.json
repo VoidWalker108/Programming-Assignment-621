@@ -6,7 +6,7 @@
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/include",
                 "${workspaceFolder}/include/AccountType.h files"
-               
+                
             ],
             "defines": [
                 "_DEBUG",
@@ -40,6 +40,23 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/include"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "windowsSdkVersion": "10.0.26100.0",
+            "compilerPath": "cl.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-msvc-x64"
+        },
+        {
+            "name": "encryption",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "C:/Users/Raamji/Downloads/openssl-4.0.0-beta1/openssl-4.0.0-beta1/openssl/sha.h/include"
             ],
             "defines": [
                 "_DEBUG",
